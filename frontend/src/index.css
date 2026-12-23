@@ -88,3 +88,9 @@ dialog::backdrop { background: rgb(15 19 26 / .65); backdrop-filter: blur(4px); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+@theme { --color-ouro: #F5B82E; --color-grafite: #1E293B; --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif; }
+:root { --c-fundo: #F8FAFC; --c-superficie: #FFFFFF; }
+.dark { --c-fundo: #0F172A; --c-superficie: #1E293B; --c-campo: #0F172A; --c-texto: #F8FAFC; --c-borda: #334155; }
+@keyframes entrar { from { transform: translateX(100%); } }
+.gaveta[open] { animation: entrar .35s cubic-bezier(.2,.8,.2,1); }

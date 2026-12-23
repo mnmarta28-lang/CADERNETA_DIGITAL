@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import Avatar from '../ui/Avatar.jsx';
+import { guardarFoto, lerFoto, reduzir } from '../../services/foto.js';
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRightFromBracket, faUserGraduate, faUsers } from '@fortawesome/free-solid-svg-icons';
@@ -13,6 +16,7 @@ export default function Painel() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const sessao = lerSessao();
+  const [foto, setFoto] = useState(() => lerFoto(`perfil:${sessao?.utilizador.nome}`));
   if (!sessao) return <Navigate to="/login" replace />;
   const { nome, perfil } = sessao.utilizador;
   return (
@@ -23,21 +27,33 @@ export default function Painel() {
           <NavLink to="/turmas" className={ligacao}><FontAwesomeIcon icon={faUsers} fixedWidth aria-hidden="true" />Turmas</NavLink>
           <NavLink to="/alunos" className={ligacao}><FontAwesomeIcon icon={faUserGraduate} fixedWidth aria-hidden="true" />Alunos</NavLink>
         </nav>
-        <div className="flex items-center gap-3 lg:mt-auto">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ouro font-bold uppercase text-grafite">{nome[0]}</span>
+        <div className="flex w-full flex-wrap items-center gap-3 rounded-2xl bg-white/10 p-3 lg:mt-auto lg:flex-col lg:text-center">
+          <label title="Mudar a foto de perfil" className="cursor-pointer rounded-full transition hover:scale-105 focus-within:ring-4 focus-within:ring-ouro/50">
+            <Avatar src={foto} nome={nome} className="h-14 w-14" />
+            <input type="file" accept="image/*" className="sr-only" aria-label="Carregar a minha foto"
+              onChange={async (e) => {
+                const ficheiro = e.target.files[0];
+                if (!ficheiro) return;
+                const url = await reduzir(ficheiro);
+                guardarFoto(`perfil:${nome}`, url);
+                setFoto(url);
+              }} />
+          </label>
           <div className="min-w-0 text-sm text-white">
-            <p className="truncate font-semibold">{nome}</p>
+            <p className="break-words font-semibold">{nome}</p>
             <p className="text-xs text-white/60">{PERFIS[perfil]}</p>
           </div>
-          <button type="button" aria-label="Terminar sessão" title="Terminar sessão"
-            onClick={() => { terminarSessao(); navigate('/login'); }}
-            className="rounded-lg p-2 text-white/70 transition hover:scale-110 hover:bg-white/10 hover:text-white">
-            <FontAwesomeIcon icon={faRightFromBracket} />
-          </button>
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <ThemeToggle />
+            <button type="button" aria-label="Terminar sessão" title="Terminar sessão"
+              onClick={() => { terminarSessao(); navigate('/login'); }}
+              className="h-10 w-10 rounded-full text-white/80 transition hover:scale-110 hover:bg-white/10 hover:text-white">
+              <FontAwesomeIcon icon={faRightFromBracket} />
+            </button>
+          </div>
         </div>
       </aside>
       <main className="relative min-w-0 px-4 py-6 sm:px-10">
-        <div className="flex justify-end"><ThemeToggle /></div>
         <div key={pathname} className="subir mx-auto max-w-5xl"><Outlet /></div>
       </main>
     </div>

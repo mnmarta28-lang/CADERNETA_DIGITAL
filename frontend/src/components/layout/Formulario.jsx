@@ -6,7 +6,7 @@ import Campo from '../ui/Campo.jsx';
 import useTitulo from '../../hooks/useTitulo.js';
 import { podeGerir } from '../../services/dados.js';
 
-export default function Formulario({ nome, base, campos, servico, aviso }) {
+export default function Formulario({ nome, base, campos, servico, aviso, topo, aoCarregar, aoGuardar }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const titulo = `${id ? 'Editar' : 'Registar'} ${nome}`;
@@ -19,6 +19,7 @@ export default function Formulario({ nome, base, campos, servico, aviso }) {
   useEffect(() => {
     if (!id) return;
     servico.obter(id).then((d) => {
+      aoCarregar?.(d);
       setValores(Object.fromEntries(campos.map((c) => {
         let v = d?.[c.id] ?? '';
         if (v && c.tipo === 'date') v = new Date(v).toLocaleDateString('en-CA');
@@ -43,6 +44,7 @@ export default function Formulario({ nome, base, campos, servico, aviso }) {
     setErro('');
     try {
       await servico.guardar(id, valores);
+      aoGuardar?.(valores);
       navigate(base, { state: { mensagem: 'Dados guardados com sucesso.' } });
     } catch (e) {
       setErro(e.message);
@@ -57,6 +59,7 @@ export default function Formulario({ nome, base, campos, servico, aviso }) {
       {aviso && <Alerta className="mb-4">{aviso}</Alerta>}
       {erro && <Alerta className="mb-4">{erro}</Alerta>}
       <form onSubmit={submeter} noValidate className="grid gap-5 sm:grid-cols-2">
+        {topo && <div className="sm:col-span-2">{topo(valores)}</div>}
         {campos.map(({ obrigatorio, label, ...c }) => (
           <Campo key={c.id} {...c} label={obrigatorio ? `${label} *` : label} value={valores[c.id]} erro={erros[c.id]}
             onChange={(e) => setValores((v) => ({ ...v, [c.id]: e.target.value }))} />
