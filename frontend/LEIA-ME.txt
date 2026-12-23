@@ -1,0 +1,11 @@
+Telas: Entrada (/), Login (/login) e Criar conta (/registo)
+
+1. Instalar o Node.js LTS (nodejs.org) e abrir um PowerShell novo.
+2. Dentro desta pasta:
+     npm install
+     npm run dev
+3. Abrir http://localhost:5173/
+
+O ficheiro .env já vem pronto (VITE_MOCK_AUTH=true: login e registo simulados).
+Utilizador que comece por "admin" -> /admin, por "director" -> /director, outro -> /dashboard.
+Palavra-passe "erro" mostra o alerta de falha.
