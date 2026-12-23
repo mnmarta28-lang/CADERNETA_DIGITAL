@@ -28,3 +28,25 @@ CREATE TABLE IF NOT EXISTS turmas (
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP WITH TIME ZONE
 );
+
+-- =========================================
+-- AJUSTES
+-- =========================================
+
+ALTER TABLE utilizador
+    ADD COLUMN IF NOT EXISTS updated_at
+    TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE utilizador DROP CONSTRAINT IF EXISTS chk_utilizador_nome;
+ALTER TABLE utilizador ADD CONSTRAINT chk_utilizador_nome
+    CHECK (length(trim(nome)) > 0);
+
+ALTER TABLE utilizador ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE turmas DROP CONSTRAINT IF EXISTS chk_turmas_obrigatorios;
+ALTER TABLE turmas ADD CONSTRAINT chk_turmas_obrigatorios
+    CHECK (
+        length(trim(nome)) > 0
+        AND length(trim(classe)) > 0
+        AND length(trim(ano_letivo)) > 0
+    );
