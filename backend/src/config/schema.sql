@@ -12,3 +12,19 @@ CREATE TABLE IF NOT EXISTS utilizador (
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- =========================================
+-- TABELA: TURMAS
+-- =========================================
+
+CREATE TABLE IF NOT EXISTS turmas (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    classe VARCHAR(30) NOT NULL,
+    curso VARCHAR(100),
+    turno VARCHAR(30),
+    ano_letivo VARCHAR(9) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP WITH TIME ZONE
+);
