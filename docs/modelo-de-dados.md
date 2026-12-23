@@ -21,3 +21,18 @@
 | Registar ocorrências | Sim | Só da sua turma |
 | Aplicar medidas | Sim | Só da sua turma |
 | Consultar histórico | Todos | Só da sua turma |
+
+
+## Tabela turmas
+
+| Campo | Tipo | Restrições | Descrição |
+|---|---|---|---|
+| id | BIGINT | PK, gerado automaticamente | Identificador da turma |
+| nome | VARCHAR(100) | obrigatório | Nome da turma |
+| classe | VARCHAR(30) | obrigatório | Classe |
+| curso | VARCHAR(100) | opcional | Curso |
+| turno | VARCHAR(30) | opcional | Turno |
+| ano_letivo | VARCHAR(9) | obrigatório | Ano letivo (ex.: 2026/2027) |
+| created_at | TIMESTAMPTZ | obrigatório, automático | Data de criação |
+| updated_at | TIMESTAMPTZ | obrigatório, atualizado pelo backend | Última alteração |
+| deleted_at | TIMESTAMPTZ | opcional | Desativação (soft delete) |
