@@ -36,3 +36,17 @@
 | created_at | TIMESTAMPTZ | obrigatório, automático | Data de criação |
 | updated_at | TIMESTAMPTZ | obrigatório, atualizado pelo backend | Última alteração |
 | deleted_at | TIMESTAMPTZ | opcional | Desativação (soft delete) |
+
+### Regras das turmas
+
+| Operação | Regra |
+|---|---|
+| Registar | `nome`, `classe` e `ano_letivo` são obrigatórios e não podem estar vazios |
+| Consultar | A lista mostra apenas turmas com `deleted_at` nulo |
+| Actualizar | Valida os campos obrigatórios e actualiza `updated_at` |
+| Eliminar | Soft delete (preenche `deleted_at`), só se a turma não tiver alunos activos |
+
+`curso` e `turno` são opcionais.
+
+A validação é feita no backend (mensagens ao utilizador) e na base de dados
+(`NOT NULL` e `chk_turmas_obrigatorios`).
