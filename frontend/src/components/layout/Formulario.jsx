@@ -51,17 +51,17 @@ export default function Formulario({ nome, base, campos, servico, aviso }) {
   }
 
   return (
-    <div className="mx-auto max-w-xl">
+    <div className="mx-auto max-w-2xl rounded-2xl border border-borda border-t-4 border-t-ouro bg-superficie p-6 shadow-xl sm:p-8">
       <h1 className="mb-2 text-2xl font-semibold">{titulo}</h1>
       <p className="mb-6 text-sm text-texto-suave">Os campos com * são obrigatórios.</p>
       {aviso && <Alerta className="mb-4">{aviso}</Alerta>}
       {erro && <Alerta className="mb-4">{erro}</Alerta>}
-      <form onSubmit={submeter} noValidate className="space-y-5">
+      <form onSubmit={submeter} noValidate className="grid gap-5 sm:grid-cols-2">
         {campos.map(({ obrigatorio, label, ...c }) => (
           <Campo key={c.id} {...c} label={obrigatorio ? `${label} *` : label} value={valores[c.id]} erro={erros[c.id]}
             onChange={(e) => setValores((v) => ({ ...v, [c.id]: e.target.value }))} />
         ))}
-        <div className="flex gap-3">
+        <div className="flex gap-3 sm:col-span-2">
           <Botao type="submit" aCarregar={ocupado}>Guardar</Botao>
           <Botao to={base} variante="secundario">Cancelar</Botao>
         </div>

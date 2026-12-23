@@ -49,7 +49,7 @@ export default function Registo() {
     const e = {};
     if (valores.nome.trim().split(/\s+/).filter(Boolean).length < 2) e.nome = 'Escreva o nome completo (nome e apelido).';
     if (!valores.email.trim()) e.email = 'Indique o seu email.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email)) e.email = 'O email não parece válido. Exemplo: nome@isptec.co.ao';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email)) e.email = 'O email não parece válido. Exemplo: nome@escola.ao';
     if (!valores.perfil) e.perfil = 'Seleccione o perfil com que vai usar a caderneta.';
     if (cumpridas < regras.length) e.palavraPasse = 'A palavra-passe ainda não cumpre todos os requisitos indicados abaixo do campo.';
     if (!valores.confirmar) e.confirmar = 'Repita a palavra-passe para confirmar.';
@@ -97,7 +97,7 @@ export default function Registo() {
 
       <form onSubmit={submeter} noValidate className="space-y-5">
         <Campo id="nome" name="nome" label="Nome completo" icone={faUser} autoComplete="name" placeholder="Ex.: Maria da Silva" value={valores.nome} onChange={alterar} erro={erros.nome} />
-        <Campo id="email" name="email" tipo="email" label="Email" icone={faEnvelope} autoComplete="email" placeholder="nome@isptec.co.ao" value={valores.email} onChange={alterar} erro={erros.email} />
+        <Campo id="email" name="email" tipo="email" label="Email" icone={faEnvelope} autoComplete="email" placeholder="nome@escola.ao" value={valores.email} onChange={alterar} erro={erros.email} />
         <Campo
           id="perfil"
           name="perfil"

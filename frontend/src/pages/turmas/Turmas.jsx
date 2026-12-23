@@ -4,6 +4,7 @@ import { turmas } from '../../services/dados.js';
 
 export function ListaTurmas() {
   return <Lista titulo="Turmas" base="/turmas" novo="Nova turma" acao="Eliminar" vazio="Ainda não há turmas registadas."
+    resumo={[['Turmas registadas', (l) => l.length], ['Classes', (l) => new Set(l.map((t) => t.classe)).size], ['Cursos', (l) => new Set(l.map((t) => t.curso).filter(Boolean)).size]]}
     carregar={turmas.listar} remover={turmas.remover}
     colunas={[['Nome', (t) => t.nome], ['Classe', (t) => t.classe], ['Curso', (t) => t.curso], ['Turno', (t) => t.turno], ['Ano lectivo', (t) => t.ano_letivo]]} />;
 }

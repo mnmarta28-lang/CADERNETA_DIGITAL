@@ -79,3 +79,12 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes subir { from { opacity: 0; transform: translateY(14px); } }
+@keyframes brilho { 50% { opacity: .35; } }
+.subir { animation: subir .45s cubic-bezier(.2,.8,.2,1) backwards; }
+.esqueleto { animation: brilho 1.2s ease-in-out infinite; }
+dialog::backdrop { background: rgb(15 19 26 / .65); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

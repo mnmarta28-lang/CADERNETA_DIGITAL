@@ -12,6 +12,7 @@ async function carregar() {
 
 export function ListaAlunos() {
   return <Lista titulo="Alunos" base="/alunos" novo="Novo aluno" acao="Desativar" vazio="Ainda não há alunos registados."
+    resumo={[['Alunos registados', (l) => l.length], ['Turmas com alunos', (l) => new Set(l.map((a) => a.turma_id)).size], ['Raparigas', (l) => l.filter((a) => a.sexo === 'Feminino').length]]}
     carregar={carregar} remover={alunos.remover}
     colunas={[['N.º de processo', (a) => a.numero_processo], ['Nome completo', (a) => a.nome_completo], ['Sexo', (a) => a.sexo], ['Turma', (a) => a.turma]]} />;
 }

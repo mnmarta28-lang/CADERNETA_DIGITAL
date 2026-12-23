@@ -30,7 +30,7 @@ export default function Entrada() {
 
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-10 text-center sm:px-8">
         <span className="animate-page rounded-full border border-borda bg-superficie/80 px-4 py-1.5 text-xs font-medium text-texto-suave backdrop-blur">
-          Coordenação de Turno · ISPTEC
+          Gestão escolar para o ensino médio
         </span>
 
         <h1 className="animate-page mt-6 text-4xl font-bold tracking-tight sm:text-5xl" style={{ animationDelay: '100ms' }}>
@@ -69,7 +69,7 @@ export default function Entrada() {
       </main>
 
       <footer className="relative px-4 py-6 text-center text-xs text-texto-suave">
-        Dados pessoais tratados nos termos da Lei n.º 22/11 · Engenharia de Software I
+        Dados pessoais tratados nos termos da Lei n.º 22/11
       </footer>
     </div>
   );

@@ -11,7 +11,7 @@ export default function App() {
 
   // A "key" faz a transição de entrada repetir-se em cada mudança de rota.
   return (
-    <div key={location.pathname} className="animate-page">
+    <div key={/^\/(turmas|alunos)/.test(location.pathname) ? 'painel' : location.pathname} className="animate-page">
       <Routes location={location}>
         <Route path="/" element={<Entrada />} />
         <Route path="/login" element={<Login />} />
