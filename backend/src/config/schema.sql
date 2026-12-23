@@ -80,6 +80,13 @@ ALTER TABLE turmas ADD CONSTRAINT chk_turmas_obrigatorios
         AND length(trim(ano_letivo)) > 0
     );
 
+ALTER TABLE alunos DROP CONSTRAINT IF EXISTS chk_alunos_obrigatorios;
+ALTER TABLE alunos ADD CONSTRAINT chk_alunos_obrigatorios
+    CHECK (
+        length(trim(numero_processo)) > 0
+        AND length(trim(nome_completo)) > 0
+    );
+
 -- =========================================
 -- ÍNDICES
 -- =========================================
