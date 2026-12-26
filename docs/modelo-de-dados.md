@@ -89,3 +89,18 @@ A validação é feita no backend e na base de dados
 - `ON UPDATE CASCADE`: se o id da turma mudar, o `turma_id` dos alunos é atualizado.
 - `ON DELETE RESTRICT`: não é possível apagar fisicamente uma turma que tenha alunos.
 - O `RESTRICT` não se aplica ao soft delete. O backend deve decidir se permite desativar uma turma com alunos ativos.
+
+
+## Tabela ocorrencias
+
+| Campo | Tipo | Restrições | Descrição |
+|---|---|---|---|
+| id | BIGINT | PK, gerado automaticamente | Identificador da ocorrência |
+| data_ocorrencia | DATE | obrigatório | Data em que aconteceu |
+| descricao | TEXT | obrigatório, não vazio | O que aconteceu |
+| tipo | VARCHAR(50) | opcional | Tipo de ocorrência |
+| local | VARCHAR(100) | opcional | Onde aconteceu |
+| registado_por | UUID | obrigatório, FK para utilizador(id), ON DELETE RESTRICT | Quem registou |
+| created_at | TIMESTAMPTZ | obrigatório, automático | Data do registo |
+| updated_at | TIMESTAMPTZ | obrigatório, atualizado pelo backend | Última alteração |
+| deleted_at | TIMESTAMPTZ | opcional | Desativação (soft delete) |
