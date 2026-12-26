@@ -104,3 +104,19 @@ A validação é feita no backend e na base de dados
 | created_at | TIMESTAMPTZ | obrigatório, automático | Data do registo |
 | updated_at | TIMESTAMPTZ | obrigatório, atualizado pelo backend | Última alteração |
 | deleted_at | TIMESTAMPTZ | opcional | Desativação (soft delete) |
+
+
+## Tabela ocorrencia_alunos
+
+| Campo | Tipo | Restrições | Descrição |
+|---|---|---|---|
+| ocorrencia_id | BIGINT | PK composta, FK para ocorrencias(id), ON DELETE CASCADE | Ocorrência |
+| aluno_id | BIGINT | PK composta, FK para alunos(id), ON DELETE RESTRICT | Aluno envolvido |
+
+## Relações das ocorrências
+
+- **coordenador de turno 1:N ocorrencias:** um coordenador de turno pode registar várias ocorrências.
+- **ocorrencias N:N alunos:** através de `ocorrencia_alunos`; uma ocorrência pode
+  envolver alunos de turmas diferentes.
+- A chave primária composta impede repetir o mesmo aluno numa ocorrência.
+- O backend exige pelo menos um aluno por ocorrência.
