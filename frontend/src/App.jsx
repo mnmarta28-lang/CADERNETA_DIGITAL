@@ -4,6 +4,7 @@ import Login from './pages/auth/Login.jsx';
 import Registo from './pages/auth/Registo.jsx';
 import Painel from './components/layout/Painel.jsx';
 import { ListaTurmas, FormTurma } from './pages/turmas/Turmas.jsx';
+import { ListaOcorrencias, FormOcorrencia, DetalheOcorrencia } from './pages/ocorrencias/Ocorrencias.jsx';
 import { ListaAlunos, FormAluno } from './pages/alunos/Alunos.jsx';
 
 export default function App() {
@@ -11,7 +12,7 @@ export default function App() {
 
   // A "key" faz a transição de entrada repetir-se em cada mudança de rota.
   return (
-    <div key={/^\/(turmas|alunos)/.test(location.pathname) ? 'painel' : location.pathname} className="animate-page">
+    <div key={/^\/(turmas|alunos|ocorrencias)/.test(location.pathname) ? 'painel' : location.pathname} className="animate-page">
       <Routes location={location}>
         <Route path="/" element={<Entrada />} />
         <Route path="/login" element={<Login />} />
@@ -20,6 +21,10 @@ export default function App() {
           <Route path="/turmas" element={<ListaTurmas key={location.pathname} />} />
           <Route path="/turmas/novo" element={<FormTurma key={location.pathname} />} />
           <Route path="/turmas/:id" element={<FormTurma key={location.pathname} />} />
+          <Route path="/ocorrencias" element={<ListaOcorrencias key={location.pathname} />} />
+          <Route path="/ocorrencias/nova" element={<FormOcorrencia key={location.pathname} />} />
+          <Route path="/ocorrencias/:id" element={<DetalheOcorrencia key={location.pathname} />} />
+          <Route path="/ocorrencias/:id/editar" element={<FormOcorrencia key={location.pathname} />} />
           <Route path="/alunos" element={<ListaAlunos key={location.pathname} />} />
           <Route path="/alunos/novo" element={<FormAluno key={location.pathname} />} />
           <Route path="/alunos/:id" element={<FormAluno key={location.pathname} />} />
