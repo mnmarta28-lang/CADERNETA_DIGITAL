@@ -24,6 +24,7 @@ export default function App() {
           <Route path="/ocorrencias" element={<ListaOcorrencias key={location.pathname} />} />
           <Route path="/ocorrencias/nova" element={<FormOcorrencia key={location.pathname} />} />
           <Route path="/ocorrencias/:id" element={<DetalheOcorrencia key={location.pathname} />} />
+          <Route path="/ocorrencias/:id/editar" element={<FormOcorrencia key={location.pathname} />} />
           <Route path="/alunos" element={<ListaAlunos key={location.pathname} />} />
           <Route path="/alunos/novo" element={<FormAluno key={location.pathname} />} />
           <Route path="/alunos/:id" element={<FormAluno key={location.pathname} />} />

@@ -23,3 +23,11 @@ export async function registar(dados) {
   catch { throw new Error('Não foi possível guardar a ocorrência neste navegador.'); }
   return nova;
 }
+
+export async function actualizar(id, dados) {
+  if (!MOCK) return pedir(`/ocorrencias/${id}`, { method: 'PUT', body: dados });
+  const lista = ler().map((o) => (String(o.id) === id ? { ...o, ...dados } : o));
+  try { localStorage.setItem(CHAVE, JSON.stringify(lista)); }
+  catch { throw new Error('Não foi possível guardar as alterações neste navegador.'); }
+  return lista.find((o) => String(o.id) === id);
+}
