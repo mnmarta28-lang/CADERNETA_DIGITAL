@@ -120,3 +120,27 @@ A validação é feita no backend e na base de dados
   envolver alunos de turmas diferentes.
 - A chave primária composta impede repetir o mesmo aluno numa ocorrência.
 - O backend exige pelo menos um aluno por ocorrência.
+
+
+## Tabela medidas
+
+| Campo | Tipo | Restrições | Descrição |
+|---|---|---|---|
+| id | BIGINT | PK, gerado automaticamente | Identificador da medida |
+| ocorrencia_id | BIGINT | obrigatório, FK composta | Ocorrência |
+| aluno_id | BIGINT | obrigatório, FK composta | Aluno a quem se aplica |
+| descricao | TEXT | obrigatório, não vazio | Medida aplicada |
+| data_aplicacao | DATE | obrigatório | Data da aplicação |
+| registado_por | UUID | obrigatório, FK para utilizador(id) | Coordenador de Turno que registou |
+| created_at | TIMESTAMPTZ | obrigatório, automático | Data do registo |
+| updated_at | TIMESTAMPTZ | obrigatório, atualizado pelo backend | Última alteração |
+| deleted_at | TIMESTAMPTZ | opcional | Desativação (soft delete) |
+
+A FK composta (ocorrencia_id, aluno_id) referencia ocorrencia_alunos.
+
+### Regras das medidas
+
+- Só o Coordenador de Turno regista medidas.
+- Uma ocorrência pode ter várias medidas.
+- Cada medida aplica-se a um único aluno envolvido na ocorrência.
+- A consulta mostra apenas medidas com `deleted_at` nulo.
