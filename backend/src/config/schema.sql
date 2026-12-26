@@ -120,3 +120,15 @@ CREATE TABLE IF NOT EXISTS ocorrencias (
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP WITH TIME ZONE
 );
+
+
+
+
+CREATE TABLE IF NOT EXISTS ocorrencia_alunos (
+    ocorrencia_id BIGINT NOT NULL REFERENCES ocorrencias(id) ON DELETE CASCADE,
+    aluno_id BIGINT NOT NULL REFERENCES alunos(id) ON DELETE RESTRICT,
+    PRIMARY KEY (ocorrencia_id, aluno_id)
+);
+
+ALTER TABLE ocorrencias ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ocorrencia_alunos ENABLE ROW LEVEL SECURITY;
