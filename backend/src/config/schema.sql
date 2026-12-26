@@ -105,3 +105,18 @@ CREATE INDEX IF NOT EXISTS idx_alunos_nome
 
 CREATE INDEX IF NOT EXISTS idx_alunos_turma_id
     ON alunos(turma_id);
+
+
+
+
+CREATE TABLE IF NOT EXISTS ocorrencias (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    data_ocorrencia DATE NOT NULL,
+    descricao TEXT NOT NULL CHECK (length(trim(descricao)) > 0),
+    tipo VARCHAR(50),
+    local VARCHAR(100),
+    registado_por UUID NOT NULL REFERENCES utilizador(id) ON DELETE RESTRICT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP WITH TIME ZONE
+);
