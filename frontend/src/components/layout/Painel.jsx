@@ -3,7 +3,7 @@ import Avatar from '../ui/Avatar.jsx';
 import { guardarFoto, lerFoto, reduzir } from '../../services/foto.js';
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faRightFromBracket, faUserGraduate, faUsers } from '@fortawesome/free-solid-svg-icons';
+import { faClipboardList, faRightFromBracket, faUserGraduate, faUsers } from '@fortawesome/free-solid-svg-icons';
 import Logotipo from '../ui/Logotipo.jsx';
 import ThemeToggle from '../ui/ThemeToggle.jsx';
 import { PERFIS, lerSessao, terminarSessao } from '../../services/auth.js';
@@ -26,6 +26,7 @@ export default function Painel() {
         <nav className="flex gap-2 lg:mt-8 lg:flex-col">
           <NavLink to="/turmas" className={ligacao}><FontAwesomeIcon icon={faUsers} fixedWidth aria-hidden="true" />Turmas</NavLink>
           <NavLink to="/alunos" className={ligacao}><FontAwesomeIcon icon={faUserGraduate} fixedWidth aria-hidden="true" />Alunos</NavLink>
+          <NavLink to="/ocorrencias" className={ligacao}><FontAwesomeIcon icon={faClipboardList} fixedWidth aria-hidden="true" />Ocorrências</NavLink>
         </nav>
         <div className="flex w-full flex-wrap items-center gap-3 rounded-2xl bg-white/10 p-3 lg:mt-auto lg:flex-col lg:text-center">
           <label title="Mudar a foto de perfil" className="cursor-pointer rounded-full transition hover:scale-105 focus-within:ring-4 focus-within:ring-ouro/50">
