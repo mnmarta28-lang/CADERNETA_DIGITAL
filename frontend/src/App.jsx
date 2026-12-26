@@ -1,3 +1,4 @@
+import './services/efeitos.js';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Entrada from './pages/entrada/Entrada.jsx';
 import Login from './pages/auth/Login.jsx';

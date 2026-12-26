@@ -31,3 +31,19 @@ export async function actualizar(id, dados) {
   catch { throw new Error('Não foi possível guardar as alterações neste navegador.'); }
   return lista.find((o) => String(o.id) === id);
 }
+
+// Medidas (contrato proposto ao backend: GET e POST /ocorrencias/:id/medidas)
+const CHAVE_MEDIDAS = 'caderneta-medidas';
+const lerMedidas = () => { try { return JSON.parse(localStorage.getItem(CHAVE_MEDIDAS)) || []; } catch { return []; } };
+
+export const listarMedidas = async (id) => (MOCK
+  ? lerMedidas().filter((m) => m.ocorrencia_id === id)
+  : pedir(`/ocorrencias/${id}/medidas`));
+
+export async function registarMedida(id, dados) {
+  if (!MOCK) return pedir(`/ocorrencias/${id}/medidas`, { method: 'POST', body: dados });
+  const nova = { ...dados, id: String(Date.now()), ocorrencia_id: id };
+  try { localStorage.setItem(CHAVE_MEDIDAS, JSON.stringify([...lerMedidas(), nova])); }
+  catch { throw new Error('Não foi possível guardar a medida neste navegador.'); }
+  return nova;
+}

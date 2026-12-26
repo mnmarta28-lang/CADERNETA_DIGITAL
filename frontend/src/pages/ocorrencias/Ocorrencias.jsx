@@ -5,6 +5,7 @@ import Alerta from '../../components/ui/Alerta.jsx';
 import Botao from '../../components/ui/Botao.jsx';
 import useTitulo from '../../hooks/useTitulo.js';
 import { podeGerir } from '../../services/dados.js';
+import Medidas from './Medidas.jsx';
 import { Envolvidos, SeletorAlunos, useAlunos } from './Alunos.jsx';
 import { actualizar, listar, obter, registar } from '../../services/ocorrencias.js';
 
@@ -138,7 +139,6 @@ export function DetalheOcorrencia() {
     <div className="mx-auto max-w-2xl">
       <div className="flex justify-between gap-3">
         <Botao to="/ocorrencias" variante="secundario" icone={faArrowLeft}>Voltar</Botao>
-        {o && podeGerir() && <Botao to={`/ocorrencias/${id}/editar`} icone={faPen}>Editar</Botao>}
       </div>
       {erro && <Alerta className="mt-4">{erro}</Alerta>}
       {!o ? (!erro && <p role="status" className="mt-4">A carregar…</p>) : (
@@ -150,6 +150,7 @@ export function DetalheOcorrencia() {
           {erroAlunos ? <Alerta>{erroAlunos}</Alerta> : lista
             ? <Envolvidos ids={(o.aluno_ids || []).map(String)} lista={lista} />
             : <p role="status">A carregar alunos…</p>}
+          {lista && <Medidas key={id} ocorrencia={o} ocorrenciaId={id} lista={lista} />}
         </article>
       )}
     </div>
