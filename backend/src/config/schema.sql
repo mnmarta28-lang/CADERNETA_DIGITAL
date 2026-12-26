@@ -132,3 +132,27 @@ CREATE TABLE IF NOT EXISTS ocorrencia_alunos (
 
 ALTER TABLE ocorrencias ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ocorrencia_alunos ENABLE ROW LEVEL SECURITY;
+
+
+
+CREATE TABLE IF NOT EXISTS medidas (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    ocorrencia_id BIGINT NOT NULL,
+    aluno_id BIGINT NOT NULL,
+    descricao TEXT NOT NULL CHECK (length(trim(descricao)) > 0),
+    data_aplicacao DATE NOT NULL,
+    registado_por UUID NOT NULL REFERENCES utilizador(id) ON DELETE RESTRICT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP WITH TIME ZONE,
+
+    CONSTRAINT fk_medidas_ocorrencia_aluno
+        FOREIGN KEY (ocorrencia_id, aluno_id)
+        REFERENCES ocorrencia_alunos(ocorrencia_id, aluno_id)
+        ON DELETE RESTRICT
+);
+
+CREATE INDEX IF NOT EXISTS idx_medidas_ocorrencia_aluno
+    ON medidas(ocorrencia_id, aluno_id);
+
+ALTER TABLE medidas ENABLE ROW LEVEL SECURITY;
