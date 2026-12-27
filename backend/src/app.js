@@ -6,6 +6,8 @@ const { rateLimit } = require('express-rate-limit');
 const authRoutes = require('./routes/auth.routes');
 const alunoRoutes = require('./routes/aluno.routes');
 const turmaRoutes = require('./routes/turma.routes');
+const ocorrenciaRoutes = require('./routes/ocorrencia.routes');
+const medidaRoutes = require('./routes/medida.routes');
 
 const app = express();
 
@@ -26,6 +28,7 @@ app.use(rateLimit({
     legacyHeaders: false
 }));
 
+
 // Rota inicial para verificar a API
 app.get('/api/health', (req, res) => {
     res.status(200).json({
@@ -42,5 +45,11 @@ app.use('/api/alunos', alunoRoutes);
 
 // Rotas de turmas
 app.use('/api/turmas', turmaRoutes);
+
+//Rota de ocorrencias
+app.use('/api/ocorrencias', ocorrenciaRoutes);
+
+//Rota de medidas
+app.use('/api', medidaRoutes);
 
 module.exports = app;
