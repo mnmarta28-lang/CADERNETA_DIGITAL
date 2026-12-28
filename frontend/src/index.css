@@ -94,3 +94,8 @@ dialog::backdrop { background: rgb(15 19 26 / .65); backdrop-filter: blur(4px); 
 .dark { --c-fundo: #0F172A; --c-superficie: #1E293B; --c-campo: #0F172A; --c-texto: #F8FAFC; --c-borda: #334155; }
 @keyframes entrar { from { transform: translateX(100%); } }
 .gaveta[open] { animation: entrar .35s cubic-bezier(.2,.8,.2,1); }
+
+button, a[class*="rounded"] { transition: all .2s ease; }
+button:not(:disabled):hover, a[class*="rounded"]:hover { filter: brightness(.94); }
+.dark button:not(:disabled):hover, .dark a[class*="rounded"]:hover { filter: brightness(1.15); }
+button:not(:disabled):active, a[class*="rounded"]:active { scale: .96; }
