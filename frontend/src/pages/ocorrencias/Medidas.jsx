@@ -6,7 +6,7 @@ import { podeGerir } from '../../services/dados.js';
 import { listarMedidas, registarMedida } from '../../services/ocorrencias.js';
 
 const entrada = 'w-full rounded-xl border border-borda bg-campo px-4 py-3 text-sm focus:border-ouro focus:outline-none focus:ring-4 focus:ring-ouro/25';
-const formatar = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDateString('pt-PT');
+const formatar = (d) => !d ? '—' : new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDateString('pt-PT');
 
 export default function Medidas({ ocorrencia, ocorrenciaId, lista }) {
   const inicio = String(ocorrencia.data).slice(0, 10);

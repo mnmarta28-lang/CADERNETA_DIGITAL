@@ -10,7 +10,7 @@ import { Envolvidos, SeletorAlunos, useAlunos } from './Alunos.jsx';
 import { actualizar, listar, obter, registar } from '../../services/ocorrencias.js';
 
 // A data vem como AAAA-MM-DD; o meio-dia evita mudar de dia com o fuso horário
-const formatar = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDateString('pt-PT');
+const formatar = (d) => !d ? '—' : new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDateString('pt-PT');
 const cartao = 'rounded-2xl border border-borda bg-superficie shadow-sm';
 const entrada = 'w-full rounded-xl border border-borda bg-campo px-4 py-3 text-sm focus:border-ouro focus:outline-none focus:ring-4 focus:ring-ouro/25';
 
@@ -46,7 +46,7 @@ export function ListaOcorrencias() {
             <li key={o.id} className="subir">
               <Link to={`/ocorrencias/${o.id}`} className={`${cartao} block border-l-4 border-l-ouro p-5 transition hover:-translate-y-0.5 hover:shadow-xl`}>
                 <p className="text-xs font-bold text-ouro-texto">{formatar(o.data)}</p>
-                <p className="mt-1 line-clamp-2 break-words text-sm">{o.descricao}</p>
+                <p className="mt-1 line-clamp-2 break-words text-sm">{o.descricao || '—'}</p>
               </Link>
             </li>
           ))}
@@ -145,7 +145,7 @@ export function DetalheOcorrencia() {
         <article className={`${cartao} mt-4 border-t-4 border-t-ouro p-6 sm:p-8`}>
           <h1 className="text-2xl font-extrabold">Ocorrência de {formatar(o.data)}</h1>
           <h2 className="mt-5 text-sm font-semibold text-texto-suave">Descrição</h2>
-          <p className="mt-1 whitespace-pre-wrap break-words">{o.descricao}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words">{o.descricao || '—'}</p>
           <h2 className="mb-2 mt-6 text-sm font-semibold text-texto-suave">Alunos envolvidos</h2>
           {erroAlunos ? <Alerta>{erroAlunos}</Alerta> : lista
             ? <Envolvidos ids={(o.aluno_ids || []).map(String)} lista={lista} />
