@@ -70,7 +70,6 @@ ALTER TABLE utilizador DROP CONSTRAINT IF EXISTS chk_utilizador_nome;
 ALTER TABLE utilizador ADD CONSTRAINT chk_utilizador_nome
     CHECK (length(trim(nome)) > 0);
 
-ALTER TABLE utilizador ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE turmas DROP CONSTRAINT IF EXISTS chk_turmas_obrigatorios;
 ALTER TABLE turmas ADD CONSTRAINT chk_turmas_obrigatorios
@@ -130,10 +129,6 @@ CREATE TABLE IF NOT EXISTS ocorrencia_alunos (
     PRIMARY KEY (ocorrencia_id, aluno_id)
 );
 
-ALTER TABLE ocorrencias ENABLE ROW LEVEL SECURITY;
-ALTER TABLE ocorrencia_alunos ENABLE ROW LEVEL SECURITY;
-
-
 
 CREATE TABLE IF NOT EXISTS medidas (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -154,5 +149,3 @@ CREATE TABLE IF NOT EXISTS medidas (
 
 CREATE INDEX IF NOT EXISTS idx_medidas_ocorrencia_aluno
     ON medidas(ocorrencia_id, aluno_id);
-
-ALTER TABLE medidas ENABLE ROW LEVEL SECURITY;
