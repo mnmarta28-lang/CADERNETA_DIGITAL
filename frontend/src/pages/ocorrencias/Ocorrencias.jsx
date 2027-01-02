@@ -6,6 +6,7 @@ import Botao from '../../components/ui/Botao.jsx';
 import useTitulo from '../../hooks/useTitulo.js';
 import { podeGerir } from '../../services/dados.js';
 import Medidas from './Medidas.jsx';
+import Intervenientes from './Intervenientes.jsx';
 import { Envolvidos, SeletorAlunos, useAlunos } from './Alunos.jsx';
 import { actualizar, listar, obter, registar } from '../../services/ocorrencias.js';
 
@@ -150,6 +151,7 @@ export function DetalheOcorrencia() {
           {erroAlunos ? <Alerta>{erroAlunos}</Alerta> : lista
             ? <Envolvidos ids={(o.aluno_ids || []).map(String)} lista={lista} />
             : <p role="status">A carregar alunos…</p>}
+          {lista && <Intervenientes key={`i-${id}`} ocorrenciaId={id} lista={lista} />}
           {lista && <Medidas key={id} ocorrencia={o} ocorrenciaId={id} lista={lista} />}
         </article>
       )}
