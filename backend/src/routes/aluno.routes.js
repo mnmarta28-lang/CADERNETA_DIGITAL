@@ -1,51 +1,19 @@
-
 const express = require('express');
-
-const alunoController = require('../controllers/aluno.controller');
+const controller = require('../controllers/aluno.controller');
 const authenticate = require('../middlewares/auth.middleware');
 const authorizeRole = require('../middlewares/authorize-role.middleware');
 
 const router = express.Router();
-
-// Todas as rotas exigem autenticação
 router.use(authenticate);
+//moddificacoes so pelo coordenador
+router.post('/', authorizeRole('COORDENADOR_DE_TURNO'), controller.create);
+router.put('/:id', authorizeRole('COORDENADOR_DE_TURNO'), controller.update);
+router.delete('/:id', authorizeRole('COORDENADOR_DE_TURNO'), controller.delete);
 
-// Gestão de alunos: apenas coordenador
-router.post(
-    '/',
-    authorizeRole('COORDENADOR_DE_TURNO'),
-    alunoController.create
-);
-
-router.put(
-    '/:id',
-    authorizeRole('COORDENADOR_DE_TURNO'),
-    alunoController.update
-);
-
-router.delete(
-    '/:id',
-    authorizeRole('COORDENADOR_DE_TURNO'),
-    alunoController.delete
-);
-
-// Consulta: coordenador e diretor de turma
-router.get(
-    '/',
-    authorizeRole('COORDENADOR_DE_TURNO', 'DIRECTOR_DE_TURMA'),
-    alunoController.findAll
-);
-
-router.get(
-    '/turma/:turmaId',
-    authorizeRole('COORDENADOR_DE_TURNO', 'DIRECTOR_DE_TURMA'),
-    alunoController.findByTurma
-);
-
-router.get(
-    '/:id',
-    authorizeRole('COORDENADOR_DE_TURNO', 'DIRECTOR_DE_TURMA'),
-    alunoController.findById
-);
+// Colocar antes de /:id para o Express não interpretar "historico" como outro ID.
+router.get('/:id/historico', authorizeRole('COORDENADOR_DE_TURNO'), controller.findHistorico);
+router.get('/', authorizeRole('COORDENADOR_DE_TURNO', 'DIRECTOR_DE_TURMA'), controller.findAll);
+router.get('/turma/:turmaId', authorizeRole('COORDENADOR_DE_TURNO', 'DIRECTOR_DE_TURMA'), controller.findByTurma);
+router.get('/:id', authorizeRole('COORDENADOR_DE_TURNO', 'DIRECTOR_DE_TURMA'), controller.findById);
 
 module.exports = router;

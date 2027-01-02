@@ -149,3 +149,19 @@ CREATE TABLE IF NOT EXISTS medidas (
 
 CREATE INDEX IF NOT EXISTS idx_medidas_ocorrencia_aluno
     ON medidas(ocorrencia_id, aluno_id);
+
+--INTERVENIENTES
+
+    CREATE TABLE IF NOT EXISTS intervenientes (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    ocorrencia_id BIGINT NOT NULL REFERENCES ocorrencias(id) ON DELETE CASCADE,
+    nome VARCHAR(150) NOT NULL CHECK (length(trim(nome)) > 0),
+    papel VARCHAR(80) NOT NULL CHECK (length(trim(papel)) > 0),
+    contacto VARCHAR(100),
+    observacao VARCHAR(1000),
+    registado_por UUID NOT NULL REFERENCES utilizador(id) ON DELETE RESTRICT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP WITH TIME ZONE
+);
+CREATE INDEX IF NOT EXISTS idx_intervenientes_ocorrencia
+    ON intervenientes(ocorrencia_id) WHERE deleted_at IS NULL;

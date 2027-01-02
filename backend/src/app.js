@@ -8,6 +8,8 @@ const alunoRoutes = require('./routes/aluno.routes');
 const turmaRoutes = require('./routes/turma.routes');
 const ocorrenciaRoutes = require('./routes/ocorrencia.routes');
 const medidaRoutes = require('./routes/medida.routes');
+const utilizadorRoutes = require('./routes/utilizador.routes');
+const intervenienteRoutes = require('./routes/interveniente.routes');
 
 const app = express();
 
@@ -46,10 +48,16 @@ app.use('/api/alunos', alunoRoutes);
 // Rotas de turmas
 app.use('/api/turmas', turmaRoutes);
 
-//Rota de ocorrencias
+// Rotas de ocorrências
 app.use('/api/ocorrencias', ocorrenciaRoutes);
 
-//Rota de medidas
+// Gestão de utilizadores
+app.use('/api/utilizadores', utilizadorRoutes);
+
+// Intervenientes — antes das rotas genéricas de medidas
+app.use('/api', intervenienteRoutes);
+
+// Medidas
 app.use('/api', medidaRoutes);
 
 module.exports = app;
